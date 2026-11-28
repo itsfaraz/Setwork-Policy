@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Setwork</title>
+  <meta name="description" content="Privacy Policy for Setwork: Offline-first task manager, note editor, and flashcard learning app." />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8f9fa;
+      --border: #e5e7eb;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --badge-bg: #ecfdf5;
+      --badge-text: #065f46;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0f19;
+      --surface: #131926;
+      --border: #1f2937;
+      --text-primary: #f9fafb;
+      --text-secondary: #d1d5db;
+      --text-muted: #9ca3af;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.12);
+      --badge-bg: rgba(16, 185, 129, 0.15);
+      --badge-text: #34d399;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    body {
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.125rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .theme-toggle {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.94);
+    }
+
+    .theme-toggle svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+
+    .hero {
+      margin-bottom: 32px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      letter-spacing: 0.01em;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 5vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .meta {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Highlight Summary Card */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 36px;
+      box-shadow: var(--shadow);
+    }
+
+    .summary-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .summary-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .summary-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .summary-item strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+      color: var(--text-primary);
+    }
+
+    .summary-item span {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      display: block;
+    }
+
+    /* Policy Sections */
+    section {
+      margin-bottom: 32px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    p {
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      font-size: 0.97rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      padding-left: 20px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+
+    li {
+      margin-bottom: 8px;
+      font-size: 0.96rem;
+    }
+
+    li strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .contact-box {
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-top: 14px;
+    }
+
+    .contact-box a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .contact-box a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 20px 40px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    @media (min-width: 560px) {
+      footer {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-icon">S</div>
+        <span>Setwork</span>
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+        <!-- Sun Icon (shown in dark mode) -->
+        <svg id="iconSun" style="display:none" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <!-- Moon Icon (shown in light mode) -->
+        <svg id="iconMoon" viewBox="0 0 24 24">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="badge">100% Offline-First &bull; Zero Account Required</div>
+      <h1>Privacy Policy</h1>
+      <p class="meta">Effective Date: November 28, 2026 &bull; Applies to Setwork Mobile Application</p>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-title">Privacy at a Glance</div>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <strong>Local Storage Only</strong>
+          <span>Your tasks, notes, and flashcards stay strictly on your device.</span>
+        </div>
+        <div class="summary-item">
+          <strong>Encrypted Backups</strong>
+          <span>Export and import your data securely using built-in encryption.</span>
+        </div>
+        <div class="summary-item">
+          <strong>Zero Data Selling</strong>
+          <span>No accounts, no trackers, and no third-party data sharing.</span>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h2>1. Overview</h2>
+      <p>
+        Setwork ("we", "our", or "us") is designed around a strict offline-first philosophy. Whether you are scheduling multi-day tasks, writing rich notes, or studying with flashcard decks, your personal productivity data belongs exclusively to you.
+      </p>
+      <p>
+        This Privacy Policy explains how Setwork handles device permissions, local storage, encrypted backups, and user data in compliance with Google Play User Data policies.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Information We Collect &amp; Process</h2>
+      <p>
+        <strong>We do not collect, transmit, or store your personal data on external servers.</strong> Setwork requires no sign-up, login, email address, or personal profile to operate.
+      </p>
+      <ul>
+        <li><strong>User-Created Content:</strong> Tasks, due dates, notes, and flashcard decks are created and stored exclusively in your device's local database.</li>
+        <li><strong>Personal &amp; Sensitive Data:</strong> Setwork does not access, harvest, or transmit contacts, location, camera, microphone, or financial records.</li>
+        <li><strong>Analytics &amp; Tracking:</strong> Setwork does not use third-party advertising SDKs or behavioral tracking libraries.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Device Permissions We Request</h2>
+      <p>
+        To deliver core functionality offline, Setwork may request minimal system permissions strictly when needed:
+      </p>
+      <ul>
+        <li><strong>Notifications &amp; Exact Alarms:</strong> Used solely to deliver local scheduled task reminders and multi-day event alerts on time.</li>
+        <li><strong>Storage / File Access (User-Initiated):</strong> Used only when you explicitly choose to export an encrypted backup file or import an existing backup onto your device.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Data Security &amp; Encrypted Backups</h2>
+      <p>
+        Because Setwork operates offline without cloud sync, you retain complete physical control over your records:
+      </p>
+      <ul>
+        <li><strong>Inbuilt Encryption:</strong> When you export your tasks, notes, or flashcards, Setwork protects your backup archive using strong built-in encryption so your data remains unreadable without your credentials.</li>
+        <li><strong>Data Retention &amp; Deletion:</strong> Your data remains on your device until you delete individual items, clear app storage, or uninstall Setwork.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. Data Sharing &amp; Third Parties</h2>
+      <p>
+        We do not sell, rent, trade, or share user data with any third parties, advertisers, or data brokers. Because all processing occurs locally on your device, no external parties receive access to your tasks, notes, or study materials.
+      </p>
+      <p>
+        Setwork is distributed via the Google Play Store. Standard, anonymized installation or crash diagnostics provided by Google Play Services are governed by Google's Privacy Policy.
+      </p>
+    </section>
+
+    <section>
+      <h2>6. Children's Privacy</h2>
+      <p>
+        Setwork does not knowingly collect personal information from anyone, including children under the age of 13. Because the app functions completely offline without account creation or data collection, it is safe for learners of all ages.
+      </p>
+    </section>
+
+    <section>
+      <h2>7. Changes to This Privacy Policy</h2>
+      <p>
+        As we continue delivering regular updates and improvements to Setwork, we may update this Privacy Policy to reflect new features. Any revisions will be posted directly on this page with an updated effective date.
+      </p>
+    </section>
+
+    <section>
+      <h2>8. Contact Us</h2>
+      <p>
+        If you have questions about this Privacy Policy, data encryption, or feedback regarding Setwork, reach out to our support team: <a style="color: blue;">orangelabs.verified@gmail.com</a>
+      </p>
+      <div class="contact-box">
+        <p style="margin-bottom: 4px;"><strong>Set you work, get it done. Setwork!</strong></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Setwork. All rights reserved.</span>
+    <span>Offline-First Productivity &amp; Learning</span>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById("themeToggle");
+      const iconSun = document.getElementById("iconSun");
+      const iconMoon = document.getElementById("iconMoon");
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        localStorage.setItem("setwork-theme", theme);
+        if (theme === "dark") {
+          iconSun.style.display = "block";
+          iconMoon.style.display = "none";
+        } else {
+          iconSun.style.display = "none";
+          iconMoon.style.display = "block";
+        }
+      }
+
+      const savedTheme = localStorage.getItem("setwork-theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+
+      toggleBtn.addEventListener("click", () => {
+        const current = root.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+    })();
+  </script>
+</body>
+</html>
