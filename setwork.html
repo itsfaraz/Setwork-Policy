@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Terms of Service — Setwork</title>
+
+  <meta
+    name="description"
+    content="Terms of Service for Setwork, a productivity application by Orange Labs."
+  >
+
+  <meta name="theme-color" content="#ffffff">
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      --background: #ffffff;
+      --surface: #f8f9fa;
+      --text: #17191c;
+      --muted: #686e76;
+      --border: #e7e9ec;
+      --accent: #2864dc;
+      --accent-hover: #1d4fb5;
+      --footer: #f8f9fa;
+      --shadow: rgba(0, 0, 0, 0.04);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+
+      --background: #101113;
+      --surface: #181a1e;
+      --text: #f0f1f3;
+      --muted: #a1a6af;
+      --border: #2b2e34;
+      --accent: #8aafff;
+      --accent-hover: #b0c8ff;
+      --footer: #141619;
+      --shadow: rgba(0, 0, 0, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Inter,
+        sans-serif;
+      font-size: 15px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      transition:
+        background 180ms ease,
+        color 180ms ease;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    .container {
+      width: min(100% - 48px, 1100px);
+      margin-inline: auto;
+    }
+
+    /* Header */
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--background);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 650;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface);
+      font-size: 16px;
+      font-weight: 750;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--border);
+      margin-inline: 3px;
+    }
+
+    .brand-subtitle {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 450;
+      letter-spacing: 0;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 13px;
+      background: var(--background);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 150ms ease;
+    }
+
+    .theme-toggle:hover {
+      background: var(--surface);
+    }
+
+    .theme-toggle:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .theme-icon {
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    /* Page introduction */
+
+    .hero {
+      padding: 80px 0 56px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    h1 {
+      margin: 22px 0 15px;
+      font-size: clamp(38px, 6vw, 58px);
+      line-height: 1.12;
+      font-weight: 650;
+      letter-spacing: -2.5px;
+    }
+
+    .hero-description {
+      max-width: 620px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .document-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 30px;
+      margin-top: 30px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .document-meta strong {
+      color: var(--text);
+      font-weight: 550;
+    }
+
+    /* Main content */
+
+    .content-layout {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 72px;
+      padding-top: 64px;
+      padding-bottom: 100px;
+    }
+
+    .sidebar {
+      align-self: start;
+      position: sticky;
+      top: 110px;
+    }
+
+    .sidebar-label {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+    }
+
+    .sidebar nav {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 7px 11px;
+      margin-left: -11px;
+      border-radius: 6px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+      transition: background 150ms ease, color 150ms ease;
+    }
+
+    .sidebar a:hover {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .legal-content {
+      min-width: 0;
+      max-width: 720px;
+    }
+
+    .intro {
+      margin: 0 0 42px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .legal-section {
+      margin-bottom: 48px;
+      scroll-margin-top: 110px;
+    }
+
+    .legal-section h2 {
+      margin: 0 0 15px;
+      font-size: 21px;
+      font-weight: 620;
+      line-height: 1.4;
+      letter-spacing: -0.5px;
+    }
+
+    .legal-section p {
+      margin: 0 0 15px;
+      color: var(--muted);
+    }
+
+    .legal-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .legal-section ul {
+      margin: 12px 0 20px;
+      padding-left: 22px;
+      color: var(--muted);
+    }
+
+    .legal-section li {
+      padding-left: 4px;
+      margin-bottom: 8px;
+    }
+
+    .legal-section strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .notice {
+      padding: 20px 22px;
+      margin: 24px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .notice p {
+      margin: 0;
+    }
+
+    .placeholder {
+      color: var(--accent);
+      font-weight: 550;
+    }
+
+    /* Footer */
+
+    .footer {
+      padding: 36px 0;
+      background: var(--footer);
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .footer-note {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      font-size: 13px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 800px) {
+      .content-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding-top: 42px;
+      }
+
+      .sidebar {
+        position: static;
+        padding-bottom: 25px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px 18px;
+      }
+
+      .hero {
+        padding-top: 60px;
+      }
+
+      h1 {
+        letter-spacing: -1.8px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        width: min(100% - 32px, 1100px);
+      }
+
+      .nav {
+        min-height: 68px;
+      }
+
+      .brand-subtitle,
+      .brand-divider {
+        display: none;
+      }
+
+      .theme-toggle {
+        padding: 9px 11px;
+      }
+
+      .theme-label {
+        display: none;
+      }
+
+      .hero {
+        padding: 48px 0 40px;
+      }
+
+      .hero-description {
+        font-size: 15px;
+      }
+
+      .document-meta {
+        gap: 8px 20px;
+      }
+
+      .content-layout {
+        padding-bottom: 65px;
+      }
+
+      .sidebar nav {
+        grid-template-columns: 1fr;
+      }
+
+      .legal-section h2 {
+        font-size: 19px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container nav">
+
+      <a class="brand" href="#top" aria-label="Setwork home">
+        <span class="brand-mark">S</span>
+        <span>Setwork</span>
+        <span class="brand-divider"></span>
+        <span class="brand-subtitle">Legal</span>
+      </a>
+
+      <button
+        class="theme-toggle"
+        id="theme-toggle"
+        type="button"
+        aria-label="Switch to dark mode"
+        aria-pressed="false"
+      >
+        <span class="theme-icon" id="theme-icon" aria-hidden="true">
+          ☾
+        </span>
+        <span class="theme-label" id="theme-label">Dark mode</span>
+      </button>
+
+    </div>
+  </header>
+
+  <main id="top">
+
+    <section class="hero">
+      <div class="container">
+
+        <div class="eyebrow">Setwork · Legal</div>
+
+        <h1>Terms of Service</h1>
+
+        <p class="hero-description">
+          The terms that govern your use of Setwork.
+          Written to be straightforward, transparent, and easy to understand.
+        </p>
+
+        <div class="document-meta">
+          <span>Effective date: <strong>December 2, 2026</strong></span>
+          <span>Last updated: <strong>December 2, 2026</strong></span>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="container content-layout">
+
+      <aside class="sidebar">
+        <p class="sidebar-label">On this page</p>
+
+        <nav aria-label="Terms of Service sections">
+          <a href="#agreement">Agreement</a>
+          <a href="#service">The service</a>
+          <a href="#accounts">Accounts</a>
+          <a href="#content">Your content</a>
+          <a href="#sync">Synchronization</a>
+          <a href="#acceptable-use">Acceptable use</a>
+          <a href="#intellectual-property">Intellectual property</a>
+          <a href="#availability">Availability</a>
+          <a href="#termination">Termination</a>
+          <a href="#disclaimers">Disclaimers</a>
+          <a href="#liability">Liability</a>
+          <a href="#changes">Changes to these terms</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </aside>
+
+      <article class="legal-content">
+
+        <p class="intro">
+          These Terms of Service ("Terms") govern your access to and use of
+          Setwork, including its applications, features, and related services.
+          Please read them carefully before using the service.
+        </p>
+
+        <section class="legal-section" id="agreement">
+          <h2>1. Agreement to these terms</h2>
+
+          <p>
+            Setwork is developed and operated by
+            <strong>Orange Labs</strong> ("we", "us", or "our").
+            By accessing or using Setwork, you agree to these Terms.
+          </p>
+
+          <p>
+            If you do not agree to these Terms, do not use Setwork.
+            If you use Setwork on behalf of an organization, you confirm
+            that you are authorized to accept these Terms on its behalf.
+          </p>
+
+          <p>
+            You must be legally capable of entering into a binding agreement
+            under the laws applicable to you to use the service.
+          </p>
+        </section>
+
+        <section class="legal-section" id="service">
+          <h2>2. About Setwork</h2>
+
+          <p>
+            Setwork is a productivity application designed to help you
+            organize and manage your work.
+          </p>
+
+          <p>Depending on the version you use, the service may include:</p>
+
+          <ul>
+            <li>Creating and managing notes.</li>
+            <li>Creating and organizing tasks.</li>
+            <li>Creating and managing decks or collections of information.</li>
+            <li>Storing information locally on your device.</li>
+            <li>Synchronizing information between supported devices.</li>
+          </ul>
+
+          <p>
+            Features may vary by platform, application version, or subscription
+            plan. We will describe any material limitations that apply to
+            paid features before you purchase them.
+          </p>
+        </section>
+
+        <section class="legal-section" id="accounts">
+          <h2>3. Accounts and security</h2>
+
+          <p>
+            Some features may require an account. You agree to provide
+            accurate information when creating an account and to keep
+            your account information reasonably up to date.
+          </p>
+
+          <p>
+            You are responsible for maintaining the confidentiality of
+            your login credentials and for activities conducted through
+            your account, except where applicable law provides otherwise.
+          </p>
+
+          <p>
+            Please notify us promptly if you believe your account has
+            been accessed without your permission.
+          </p>
+        </section>
+
+        <section class="legal-section" id="content">
+          <h2>4. Your content</h2>
+
+          <p>
+            You retain ownership of the notes, tasks, text, files, and
+            other information you create or store using Setwork
+            ("Your Content").
+          </p>
+
+          <p>
+            You grant us only the limited rights necessary to provide
+            the service. Where processing, storage, or transmission of
+            Your Content is necessary to operate a feature you use,
+            you authorize us to perform those activities for that purpose.
+          </p>
+
+          <p>
+            You are responsible for ensuring that you have the rights
+            necessary to store and use Your Content through Setwork.
+          </p>
+
+          <p>
+            You should maintain your own backup of important information.
+            We do not guarantee that information can always be recovered
+            after deletion, device loss, or a service interruption.
+          </p>
+        </section>
+
+        <section class="legal-section" id="sync">
+          <h2>5. Synchronization and data storage</h2>
+
+          <p>
+            Setwork may provide synchronization or backup features that
+            allow information to be transferred between supported devices.
+          </p>
+
+          <p>
+            Synchronization may depend on device connectivity, available
+            storage, account status, software compatibility, and other
+            technical conditions.
+          </p>
+
+          <p>
+            We will describe the storage and synchronization features
+            available in your version of Setwork. Unless expressly stated
+            otherwise, we do not promise unlimited storage, uninterrupted
+            synchronization, or permanent retention of Your Content.
+          </p>
+
+          <p>
+            You are responsible for reviewing your information and
+            maintaining independent backups of data that is important
+            to you.
+          </p>
+        </section>
+
+        <section class="legal-section" id="acceptable-use">
+          <h2>6. Acceptable use</h2>
+
+          <p>You agree not to use Setwork to:</p>
+
+          <ul>
+            <li>Violate applicable laws or regulations.</li>
+            <li>Infringe the rights of another person or organization.</li>
+            <li>Distribute malicious software or attempt unauthorized access.</li>
+            <li>Interfere with the security, integrity, or operation of the service.</li>
+            <li>Use the service in a way that could harm other users.</li>
+          </ul>
+
+          <p>
+            We may restrict access to the service where reasonably necessary
+            to address security risks, misuse, or violations of these Terms,
+            subject to applicable law.
+          </p>
+        </section>
+
+        <section class="legal-section" id="intellectual-property">
+          <h2>7. Intellectual property</h2>
+
+          <p>
+            Setwork, including its software, design, branding, and original
+            materials, is owned by or licensed to Orange Labs and is
+            protected by applicable intellectual property laws.
+          </p>
+
+          <p>
+            These Terms grant you a limited, personal, non-exclusive,
+            non-transferable right to use Setwork in accordance with
+            these Terms.
+          </p>
+
+          <p>
+            You may not copy, modify, distribute, or reverse engineer
+            the service except where such restriction is prohibited
+            by applicable law or expressly permitted by an applicable
+            open-source license.
+          </p>
+        </section>
+
+        <section class="legal-section" id="availability">
+          <h2>8. Service availability</h2>
+
+          <p>
+            We aim to provide a reliable service, but we do not guarantee
+            that Setwork will always be available, uninterrupted, or
+            compatible with every device or operating system.
+          </p>
+
+          <p>
+            We may update, modify, or discontinue features as necessary
+            to maintain or improve the service, subject to applicable law
+            and any commitments that expressly apply to your purchase.
+          </p>
+
+          <p>
+            Some features may require an internet connection or third-party
+            services. Your use of those services may also be subject to
+            their respective terms.
+          </p>
+        </section>
+
+        <section class="legal-section" id="termination">
+          <h2>9. Suspension and termination</h2>
+
+          <p>
+            You may stop using Setwork at any time. If your version of
+            Setwork provides account deletion, you may use that feature
+            to request deletion of your account.
+          </p>
+
+          <p>
+            We may suspend or terminate access where reasonably necessary
+            to protect the service, comply with legal obligations, or
+            address a material violation of these Terms.
+          </p>
+
+          <p>
+            Where appropriate and legally permitted, we will provide
+            notice and an opportunity to address the issue before
+            restricting access.
+          </p>
+
+          <p>
+            The handling of Your Content following termination will
+            depend on the features you use, our applicable retention
+            practices, and legal requirements.
+          </p>
+        </section>
+
+        <section class="legal-section" id="disclaimers">
+          <h2>10. Disclaimers</h2>
+
+          <p>
+            Setwork is provided subject to the warranties and guarantees
+            that cannot be excluded under applicable law.
+          </p>
+
+          <p>
+            To the extent permitted by law, we do not guarantee that
+            the service will be uninterrupted, error-free, or suitable
+            for every particular purpose.
+          </p>
+
+          <p>
+            Setwork is a productivity tool. You are responsible for
+            reviewing important information and making decisions
+            based on your own judgment.
+          </p>
+        </section>
+
+        <section class="legal-section" id="liability">
+          <h2>11. Limitation of liability</h2>
+
+          <p>
+            Nothing in these Terms excludes or limits liability that
+            cannot lawfully be excluded or limited.
+          </p>
+
+          <p>
+            To the extent permitted by applicable law, Orange Labs
+            will not be liable for indirect or consequential losses
+            arising from your use of Setwork, including loss of
+            profits, business opportunities, or data.
+          </p>
+
+          <p>
+            This section does not limit any rights or remedies that
+            applicable consumer protection laws provide to you.
+          </p>
+        </section>
+
+        <section class="legal-section" id="changes">
+          <h2>12. Changes to these Terms</h2>
+
+          <p>
+            We may update these Terms from time to time to reflect
+            changes in the service, applicable law, or our operating
+            practices.
+          </p>
+
+          <p>
+            When we make material changes, we will take reasonable
+            steps to notify you, where required by applicable law.
+          </p>
+
+          <p>
+            The updated Terms will be published on this page with
+            a revised effective date. Your continued use of Setwork
+            after the changes take effect constitutes acceptance
+            where such acceptance is legally valid.
+          </p>
+        </section>
+
+        <section class="legal-section" id="law">
+          <h2>13. Governing law</h2>
+
+          <p>
+            These Terms are governed by the laws of
+            <span class="placeholder">India</span>,
+            subject to any mandatory consumer protection laws that apply
+            to you.s
+          </p>
+
+          <p>
+            Any disputes will be handled by the courts or other
+            dispute-resolution bodies with jurisdiction under
+            applicable law.
+          </p>
+        </section>
+
+        <section class="legal-section" id="contact">
+          <h2>14. Contact</h2>
+
+          <p>
+            If you have questions about these Terms or need assistance
+            with Setwork, contact us using the details below.
+          </p>
+
+          <div class="notice">
+            <p>
+              <strong>Orange Labs</strong><br>
+              Setwork — Terms of Service<br>
+              <span class="placeholder">orangelabs.verified@gmail.com</span><br>
+              <a href="mailto:orangelabs.verified@gmail.com">
+                Orange Labs Inc
+              </a>
+            </p>
+          </div>
+
+          <p>
+            Please include "Setwork — Terms of Service" in your message
+            so we can direct your inquiry appropriately.
+          </p>
+        </section>
+
+      </article>
+
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+
+      <div>
+        <div class="footer-brand">Setwork by Orange Labs</div>
+        <div class="footer-note">
+          © <span id="year">2026</span> Orange Labs. All rights reserved.
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#top">Back to top</a>
+        <a href="https://orange-labs-inc.web.app/">
+          Orange Labs
+        </a>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const toggle = document.getElementById("theme-toggle");
+      const icon = document.getElementById("theme-icon");
+      const label = document.getElementById("theme-label");
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+
+      const savedTheme = localStorage.getItem("setwork-theme");
+
+      const prefersDark = window.matchMedia(
+        "(prefers-color-scheme: dark)"
+      ).matches;
+
+      function applyTheme(theme) {
+        root.dataset.theme = theme;
+
+        const isDark = theme === "dark";
+
+        icon.textContent = isDark ? "☀" : "☾";
+        label.textContent = isDark ? "Light mode" : "Dark mode";
+
+        toggle.setAttribute(
+          "aria-label",
+          isDark ? "Switch to light mode" : "Switch to dark mode"
+        );
+
+        toggle.setAttribute("aria-pressed", String(isDark));
+
+        themeColor.setAttribute(
+          "content",
+          isDark ? "#101113" : "#ffffff"
+        );
+      }
+
+      applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+
+      toggle.addEventListener("click", () => {
+        const nextTheme =
+          root.dataset.theme === "dark" ? "light" : "dark";
+
+        applyTheme(nextTheme);
+        localStorage.setItem("setwork-theme", nextTheme);
+      });
+
+      document.getElementById("year").textContent =
+        new Date().getFullYear();
+    })();
+  </script>
+
+</body>
+</html>
